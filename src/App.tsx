@@ -44,7 +44,7 @@ function LangSwitch({ big = false }: { big?: boolean }) {
   const idx = LOCALES.findIndex((l) => l.id === lang);
   return (
     <div className={`lsw ${big ? 'lsw--big' : ''}`} role="radiogroup" aria-label={t.ui.language}>
-      <span className="lsw__thumb" style={{ transform: `translateX(${idx * 100}%)` }} />
+      <span className="lsw__thumb" style={{ ['--i' as string]: idx }} />
       {LOCALES.map((l) => (
         <button
           key={l.id}

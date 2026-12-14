@@ -153,15 +153,60 @@ export default function TreeCanvas({ seed = 2017, label = '' }: { seed?: number;
         }
         if (depth >= maxDepth) return;
         const kids = depth === 0 ? 2 : r() < 0.18 ? 3 : 2;
-        const spread = depth === 0 ? 0.55 : depth < 3 ? 0.5 + r() * 0.15 : 0.38 + r() * 0.22;
+        const spread = depth === 0 ? 0.5 : depth < 3 ? 0.46 + r() * 0.14 : 0.36 + r() * 0.2;
         for (let k = 0; k < kids; k++) {
           const off = (k / (kids - 1) - 0.5) * 2 * spread;
-          const up = (-Math.PI / 2 - ang) * (depth < 3 ? 0.05 : 0.18);
+          const up = (-Math.PI / 2 - ang) * (depth < 3 ? 0.1 : 0.22); // keep the crown climbing
           const droop = depth > 4 ? Math.cos(ang) * 0.12 : 0;
           grow(x2, y2, ang + off + up + droop + (r() - 0.5) * 0.3, len * (depth === 0 ? 0.62 : 0.72 + r() * 0.1), w * 0.66, depth + 1, t0 + BRANCH_DUR * 0.85);
         }
       };
       grow(0, 0, -Math.PI / 2 + (r() - 0.5) * 0.05, 100, 26, 0, 0);
+
+      // Round the crown into a dome, like the oak in the EducaTree logo:
+      // the branch tips alone leave a flat, umbrella-like top.
+      const tips = branches.filter((b) => b.depth === maxDepth);
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, lastT = 0;
+      for (const b of tips) {
+        x0 = Math.min(x0, b.x2); x1 = Math.max(x1, b.x2);
+        y0 = Math.min(y0, b.y2); y1 = Math.max(y1, b.y2);
+        lastT = Math.max(lastT, b.t0);
+      }
+      const pad = 18;
+      const rx = (x1 - x0) / 2 + pad;
+      const ry = Math.max((y1 - y0) / 2 + pad, rx * 0.66);
+      const ccx = (x0 + x1) / 2;
+      const ccy = y1 + pad * 0.6 - ry; // keep the crown's underside where the tips are, raise the top
+      const addLeaf = (x: number, y: number, size: number) => {
+        const d = Math.hypot((x - ccx) / rx, (y - ccy) / ry); // 0 centre → 1 edge
+        leaves.push({
+          x, y, s: size * leafScale,
+          c: Math.floor(r() * LEAF_COLORS.length),
+          rot: r() * Math.PI * 2,
+          t0: lastT * 0.55 + d * lastT * 0.5 + r() * 0.35, // fills from the inside out
+          layer: Math.floor(r() * LAYERS),
+        });
+      };
+      // body of the dome (upper part only, so trunk and branches still show underneath)
+      const fill = small || low ? 520 : 1000;
+      for (let n = 0, tries = 0; n < fill && tries < fill * 6; tries++) {
+        const px = (r() * 2 - 1), py = (r() * 2 - 1);
+        if (px * px + py * py > 1 || py > 0.42) continue;
+        addLeaf(ccx + px * rx, ccy + py * ry, 15 + r() * 11);
+        n++;
+      }
+      // soft cloud-like bumps along the top edge
+      const bumps = 9;
+      for (let i = 0; i < bumps; i++) {
+        const a = Math.PI * (1.08 + (0.84 * i) / (bumps - 1)) + (r() - 0.5) * 0.08;
+        const bx = ccx + Math.cos(a) * rx * 0.9;
+        const by = ccy + Math.sin(a) * ry * 0.9;
+        const br = rx * (0.13 + r() * 0.05);
+        for (let j = 0; j < (small || low ? 14 : 22); j++) {
+          const aa = r() * Math.PI * 2, dd = Math.sqrt(r()) * br;
+          addLeaf(bx + Math.cos(aa) * dd, by + Math.sin(aa) * dd, 14 + r() * 10);
+        }
+      }
 
       let minX = 0, maxX = 0, minY = 0;
       for (const L of leaves) {
