@@ -37,6 +37,19 @@ function useReveals() {
   }, []);
 }
 
+/** Infinite CSS animations (marquee, photo strip, falling leaves…) pause while their section is off screen. */
+function usePauseOffscreen() {
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.classList.toggle('is-offscreen', !e.isIntersecting)),
+      { rootMargin: '100px 0px' },
+    );
+    document.querySelectorAll('.hero, .sec, .foot').forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
+
 /* ───────────────────────── language switch ───────────────────────── */
 
 function LangSwitch({ big = false }: { big?: boolean }) {
@@ -635,6 +648,7 @@ export default function App() {
   }, [lang]);
 
   useReveals();
+  usePauseOffscreen();
   return (
     <LangContext.Provider value={ctx}>
       <Header />
