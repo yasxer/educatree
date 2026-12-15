@@ -1,0 +1,8 @@
+.band { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(28px, 5vw, 70px); align-items: end; }
+.band > * { min-width: 0; }
+.title { font-size: clamp(38px, 5.4vw, 72px); color: var(--paper); }
+.text { margin: 22px 0 0; font-size: 18px; color: rgba(251, 245, 236, 0.78); max-width: 34em; }
+.actions { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+@media (max-width: 860px) {
+  .band { grid-template-columns: 1fr; align-items: start; }
+}

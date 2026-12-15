@@ -1,26 +1,24 @@
 {
-  "name": "educatree-concept",
+  "name": "educatree-website",
   "private": true,
-  "version": "0.1.0",
-  "type": "module",
-  "description": "Concept website for EducaTree Language Institute — React + TypeScript. Unofficial, by YSXR.",
+  "version": "1.0.0",
+  "description": "EducaTree Language Institute: trilingual (FR/EN/DE) website built with Next.js.",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
+    "dev": "next dev -p 5178",
+    "build": "next build",
+    "start": "next start -p 5178",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@fontsource-variable/fraunces": "^5.2.0",
-    "@fontsource-variable/manrope": "^5.2.0",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "next": "16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@types/node": "^24.0.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.1.2",
-    "typescript": "^7.0.2",
-    "vite": "^8.3.4"
+    "typescript": "^7.0.2"
   }
 }

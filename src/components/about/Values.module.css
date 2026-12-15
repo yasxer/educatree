@@ -1,0 +1,16 @@
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.card {
+  position: relative; padding: 30px 28px 32px; border-radius: var(--r);
+  background: var(--cream); box-shadow: inset 0 0 0 1px var(--line);
+  transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease), opacity 1s var(--ease);
+}
+@media (hover: hover) {
+  .card:hover { transform: translateY(-6px); box-shadow: 0 30px 50px -30px rgba(63, 11, 20, 0.4), inset 0 0 0 1px var(--line); }
+}
+.icon { width: 84px; height: 84px; margin-bottom: 18px; filter: drop-shadow(0 14px 18px rgba(63, 11, 20, 0.22)); }
+.num { position: absolute; top: 26px; right: 28px; font-family: var(--serif); font-style: italic; color: var(--amber); font-size: 18px; }
+.card h3 { color: var(--wine-deep); margin-bottom: 10px; }
+.card p { margin: 0; color: var(--text-soft); font-size: 15.5px; }
+@media (max-width: 960px) {
+  .grid { grid-template-columns: 1fr; }
+}

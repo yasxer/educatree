@@ -1,5 +1,11 @@
 node_modules/
+.next/
+out/
 dist/
 ref/
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+.env
 .DS_Store
 *.log

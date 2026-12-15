@@ -1,0 +1,91 @@
+.header {
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  padding-top: env(safe-area-inset-top);
+  transition: background 0.4s, box-shadow 0.4s;
+}
+.solid { background: rgba(251, 245, 236, 0.97); box-shadow: 0 1px 0 var(--line); }
+.bar { display: flex; align-items: center; gap: 22px; height: var(--header-h); transition: height 0.4s var(--ease); }
+.solid .bar { height: 66px; }
+
+/* brand */
+.brand { display: flex; align-items: center; gap: 12px; margin-right: auto; position: relative; z-index: 2; }
+.brand img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--wine); }
+.brandText { display: flex; flex-direction: column; line-height: 1; }
+.brandText b {
+  font-family: var(--serif); font-size: 21px; font-weight: 700; color: var(--wine); letter-spacing: -0.01em;
+  font-variation-settings: 'SOFT' 100, 'opsz' 48; transition: color 0.4s;
+}
+.brandText small { font-size: 9.5px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--muted); margin-top: 4px; font-weight: 600; transition: color 0.4s; }
+
+/* desktop nav */
+.nav { display: flex; gap: 2px; }
+.nav a { padding: 8px 13px; border-radius: 999px; font-weight: 600; font-size: 14.5px; color: var(--ink); transition: background 0.25s, color 0.25s; }
+.nav a[aria-current='page'] { background: rgba(122, 31, 43, 0.1); color: var(--wine); }
+@media (hover: hover) {
+  .nav a:hover { background: rgba(122, 31, 43, 0.08); color: var(--wine); }
+}
+.lang { position: relative; z-index: 2; transition: opacity 0.3s; }
+.open .lang { opacity: 0; pointer-events: none; }
+
+/* burger */
+.burger { display: none; position: relative; z-index: 2; width: 46px; height: 46px; border-radius: 50%; background: var(--wine); flex: none; }
+.burger span { position: absolute; left: 14px; right: 14px; height: 2px; background: var(--paper); border-radius: 2px; transition: transform 0.4s var(--ease), top 0.4s var(--ease); }
+.burger span:first-child { top: 19px; }
+.burger span:last-child { top: 26px; }
+.open .burger { background: var(--gold); }
+.open .burger span { background: var(--ink); }
+.open .burger span:first-child { top: 22.5px; transform: rotate(45deg); }
+.open .burger span:last-child { top: 22.5px; transform: rotate(-45deg); }
+
+/* full-screen mobile menu */
+.menu {
+  position: fixed; inset: 0; z-index: 1;
+  background: var(--wine-deep);
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: calc(104px + env(safe-area-inset-top)) var(--pad) calc(30px + env(safe-area-inset-bottom));
+  clip-path: circle(0 at calc(100% - 45px) 38px);
+  transition: clip-path 0.7s cubic-bezier(0.7, 0, 0.2, 1);
+  pointer-events: none;
+  overflow-y: auto;
+}
+.open .menu { clip-path: circle(150% at calc(100% - 45px) 38px); pointer-events: auto; }
+.open.solid { background: transparent; box-shadow: none; }
+.open .brandText b { color: var(--paper); }
+.open .brandText small { color: rgba(251, 245, 236, 0.6); }
+.menuLinks { display: flex; flex-direction: column; }
+.menuLinks a {
+  display: flex; align-items: baseline; gap: 16px;
+  font-family: var(--serif); font-size: clamp(34px, 9.5vw, 52px); font-weight: 600; color: var(--paper);
+  padding: 5px 0; letter-spacing: -0.02em;
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease), color 0.2s;
+}
+.menuLinks a span { font-family: var(--sans); font-size: 13px; color: var(--gold); letter-spacing: 0.1em; }
+.menuLinks a:active { color: var(--gold); }
+.open .menuLinks a { opacity: 1; transform: none; }
+.menuFoot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 28px; color: var(--gold-2); font-weight: 600; flex-wrap: wrap; }
+
+@media (max-width: 1180px) {
+  .nav { display: none; }
+  .burger { display: block; }
+}
+@media (max-width: 860px) {
+  .bar .cta { display: none; }
+}
+@media (max-width: 600px) {
+  .bar { height: 66px; gap: 10px; }
+  .brand img { width: 40px; height: 40px; }
+  .brandText b { font-size: 19px; }
+  .burger { width: 42px; height: 42px; }
+  .burger span { left: 12px; right: 12px; }
+  .burger span:first-child { top: 17px; }
+  .burger span:last-child { top: 24px; }
+  .open .burger span:first-child, .open .burger span:last-child { top: 20.5px; }
+}
+@media (max-width: 400px) {
+  .brandText small { display: none; }
+  .brandText b { font-size: 18px; }
+}
+@media (max-width: 380px) {
+  .brandText { display: none; }
+}
