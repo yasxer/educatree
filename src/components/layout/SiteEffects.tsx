@@ -7,7 +7,9 @@ import { useEffect } from 'react';
  * Page-wide behaviours, re-run after every navigation:
  * - [data-reveal] elements fade in when they enter the viewport;
  * - infinite animations pause while their section is off screen
- *   (keeps old phones cool and scrolling smooth).
+ *   (keeps old phones cool and scrolling smooth);
+ * - a link to the page you are already on (logo, menu, footer)
+ *   scrolls back up to its hero instead of doing nothing.
  */
 export default function SiteEffects() {
   const pathname = usePathname();
@@ -41,6 +43,20 @@ export default function SiteEffects() {
       pause.disconnect();
     };
   }, [pathname]);
+
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = (e.target as Element | null)?.closest?.('a[href]');
+      if (!(link instanceof HTMLAnchorElement) || link.target === '_blank') return;
+      const url = new URL(link.href);
+      if (url.origin !== location.origin || url.hash || url.pathname !== location.pathname) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
 
   return null;
 }

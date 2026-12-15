@@ -55,7 +55,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   const signup = { href: `${home}/contact#inscription`, label: t.nav.signup };
 
   return (
-    <html lang={locale} className={`${fraunces.variable} ${manrope.variable}`}>
+    <html lang={locale} className={`${fraunces.variable} ${manrope.variable}`} data-scroll-behavior="smooth">
       <body>
         <a className="skip-link" href="#main">{t.ui.skip}</a>
         <Header
