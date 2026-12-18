@@ -19,13 +19,14 @@
 .strip::after { right: 0; background: linear-gradient(-90deg, var(--paper), transparent); }
 .track { display: flex; gap: 16px; width: max-content; animation: marq 70s linear infinite; }
 .strip:hover .track { animation-play-state: paused; }
-.track a { flex: none; width: clamp(170px, 18vw, 240px); aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; transition: transform 0.5s var(--ease); }
-.track a:nth-child(odd) { transform: rotate(-1.5deg); }
-.track a:nth-child(even) { transform: rotate(1.5deg) translateY(10px); }
+.track figure { position: relative; margin: 0; flex: none; width: clamp(170px, 18vw, 240px); aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; transition: transform 0.5s var(--ease); }
+.track figure:nth-child(odd) { transform: rotate(-1.5deg); }
+.track figure:nth-child(even) { transform: rotate(1.5deg) translateY(10px); }
 @media (hover: hover) {
-  .track a:hover { transform: scale(1.05) rotate(0); }
+  .track figure:hover { transform: scale(1.05) rotate(0); }
 }
-.track img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.track img { width: 100%; height: 100%; object-fit: cover; }
+.track figcaption { position: absolute; left: 10px; bottom: 10px; display: flex; align-items: center; gap: 5px; padding: 6px 11px 6px 8px; border-radius: 999px; background: var(--paper); color: var(--wine-deep); font-size: 13px; font-weight: 700; line-height: 1.2; }
 @keyframes marq { to { transform: translateX(-50%); } }
 .follow { display: flex; justify-content: center; margin-top: 36px; }
 

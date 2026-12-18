@@ -1,14 +1,15 @@
 import Image from 'next/image';
 import SectionHead from '@/components/ui/SectionHead';
 import { Icon } from '@/components/ui/Icons';
-import { INSTAGRAM } from '@/content/images';
+import { PHOTOS } from '@/content/images';
 import { SITE } from '@/content/site';
 import type { Dictionary } from '@/i18n/dictionaries/fr';
 import styles from './Beyond.module.css';
 
-const IMAGES = [INSTAGRAM.sprachcafe, INSTAGRAM.infoDay, INSTAGRAM.visaWorkshop, INSTAGRAM.treeWall];
+// one per card of t.items, same order
+const IMAGES = [PHOTOS.algerSalon, PHOTOS.algerClassroom, PHOTOS.studentsHallway, PHOTOS.babEzzouarTerrace];
 
-/** Events from the school's Instagram: Sprachcafé, info days, workshops, outings. */
+/** The school's events: Sprachcafé, info days, workshops, outings. */
 export default function Beyond({ t }: { t: Dictionary['beyond'] }) {
   return (
     <section className="sec sec--paper" id="evenements">

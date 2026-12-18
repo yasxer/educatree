@@ -25,6 +25,8 @@ Node 20.9 ou plus récent.
 
 `/` redirige vers la langue enregistrée (cookie `NEXT_LOCALE`), sinon celle du navigateur, sinon le français (`src/proxy.ts`).
 
+Les adresses de l'ancien site (`/about-us`, `/de/kontakt`…) redirigent vers les nouvelles pages : `src/lib/old-urls.ts`.
+
 ## Structure
 
 ```
@@ -39,7 +41,7 @@ src/
   i18n/                config des langues + dictionnaires fr.ts / en.ts / de.ts
   lib/contact/         validation, server action et envoi du formulaire
   styles/globals.css   tokens (couleurs, typo), boutons, sections
-  assets/              photos (educatree.net), logo, icônes 3D, posts Instagram
+  assets/              photos (educatree.net, Google Maps), logo, icônes 3D
 ```
 
 - **Modifier un texte** : `src/i18n/dictionaries/*.ts`. Le français est la référence : l'anglais et l'allemand doivent avoir exactement la même forme (TypeScript le vérifie).
@@ -51,8 +53,8 @@ src/
 Le formulaire (`/contact`) est validé dans le navigateur puis sur le serveur (server action).
 Pour recevoir les demandes, copier `.env.example` en `.env.local` et remplir **une** des options :
 
-- `RESEND_API_KEY` (+ `CONTACT_TO`, `CONTACT_FROM`) : chaque demande arrive par e-mail via [Resend](https://resend.com).
-- `CONTACT_WEBHOOK_URL` : chaque demande est envoyée en JSON à un webhook (Make, Zapier, Google Apps Script → Google Sheets…).
+- `RESEND_API_KEY` (+ `CONTACT_TO`, `CONTACT_FROM`) : chaque demande arrive par e-mail via [Resend](https://resend.com), par défaut à `educa.tree@gmail.com`. Sans domaine vérifié, créer le compte Resend avec cette même adresse et laisser `CONTACT_FROM` vide.
+- `CONTACT_WEBHOOK_URL` : chaque demande est envoyée en JSON à un webhook. Le script `integrations/google-apps-script/Code.gs` (gratuit, sans domaine) l'ajoute à une feuille Google Sheets et l'envoie par e-mail ; l'adresse de réception est dans `TO`, en haut du script. Si `RESEND_API_KEY` est aussi remplie, c'est Resend qui est utilisé.
 
 Sans configuration, en développement la demande est seulement affichée dans la console ; en production le formulaire affiche une erreur avec le téléphone et Instagram.
 
@@ -68,4 +70,4 @@ Pensé pour les téléphones et PC anciens :
 
 ## Sources
 
-Textes, photos, adresses et numéros : site officiel educatree.net et Instagram @educatreedz.
+Textes, adresses et numéros : site officiel educatree.net et Instagram @educatreedz. Photos : educatree.net et fiches Google Maps de l'école (photos du propriétaire).

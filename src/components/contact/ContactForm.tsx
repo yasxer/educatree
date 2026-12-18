@@ -43,7 +43,8 @@ export default function ContactForm({ t, locale }: Props) {
     startTransition(() => formAction(data));
   };
 
-  if (state.status === 'success' && !dismissed) {
+  // while a second request is being sent, `state` still holds the first one's success
+  if (state.status === 'success' && !dismissed && !pending) {
     return (
       <div className={styles.done} role="status">
         <div className={styles.doneIcon}><Icon.check size={34} /></div>

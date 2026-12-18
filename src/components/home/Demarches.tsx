@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useId, useState } from 'react';
-import { INSTAGRAM } from '@/content/images';
+import { PHOTOS } from '@/content/images';
 import type { Dictionary } from '@/i18n/dictionaries/fr';
 import { rich } from '@/lib/rich';
 import { cx } from '@/lib/utils';
@@ -20,7 +20,7 @@ export default function Demarches({ t }: { t: Dictionary['demarches'] }) {
           <h2 className={styles.title}>{rich(t.title)}</h2>
           <p className="sec__sub">{t.sub}</p>
           <div className={styles.img}>
-            <Image src={INSTAGRAM.berlinPoster} alt={t.imgAlt} placeholder="blur" sizes="(max-width: 860px) 100vw, 45vw" />
+            <Image src={PHOTOS.babEzzouarHall} alt={t.imgAlt} placeholder="blur" sizes="(max-width: 860px) 100vw, 45vw" />
             <span className={styles.sticker} lang="de">{rich(t.sticker)}</span>
           </div>
         </div>

@@ -117,7 +117,7 @@ const de: Dictionary = {
     eyebrow: 'Ihr Weg nach Deutschland',
     title: '*Kostenlose* Begleitung von A bis Z.',
     sub: 'Die Sprache ist nur der erste Ast. Unsere Berater begleiten Sie bis zur Abreise: Unterlagen, Bewerbungen, Termine, Visumvorbereitung.',
-    imgAlt: 'EducaTree-Plakat: Deutschkurse, das Brandenburger Tor im Schnee',
+    imgAlt: 'Der Flur am Standort Bab Ezzouar mit dem Wandbild des Berliner Reichstags',
     sticker: 'Berlin\nwartet!',
     items: [
       ['Studium', 'Zulassung, Studienkolleg, Vorbereitung der Unterlagen und des TestDaF.'],
@@ -156,13 +156,13 @@ const de: Dictionary = {
   },
   community: {
     caption: 'Gemeinsam lernen · Gemeinsam wachsen',
-    treeAlt: 'Die EducaTree-Baumwand mit Fotos aller Jahrgänge',
+    treeAlt: 'Die Lounge am Standort Alger Centre mit hohen Fenstern und historischen Fliesen',
     eyebrow: 'Das sagen unsere Lernenden',
     title: 'Hier ist ihr Projekt\n*gewachsen*.',
     google: 'Google-Bewertung (Französisch)',
     motto: ['Unser Motto', 'Gemeinsam lernen, gemeinsam wachsen.'],
     students: 'EducaTree-Lernende',
-    gallery: 'Instagram-Beiträge',
+    gallery: 'Unsere Standorte in Bildern',
     follow: '@educatreedz folgen',
   },
   cta: {

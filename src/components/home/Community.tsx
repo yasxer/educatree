@@ -1,20 +1,20 @@
 import Image from 'next/image';
 import { Icon } from '@/components/ui/Icons';
 import SectionHead from '@/components/ui/SectionHead';
-import { INSTAGRAM } from '@/content/images';
-import { REVIEWS, SITE } from '@/content/site';
+import { CAMPUS_GALLERY, PHOTOS } from '@/content/images';
+import { CAMPUSES, REVIEWS, SITE } from '@/content/site';
 import type { Dictionary } from '@/i18n/dictionaries/fr';
 import styles from './Community.module.css';
 
-/** Google reviews, the motto, and an Instagram photo strip. */
+/** Google reviews, the motto, and a photo strip of the campuses. */
 export default function Community({ t }: { t: Dictionary['community'] }) {
-  const gallery = INSTAGRAM.gallery;
+  const gallery = CAMPUS_GALLERY.map(({ src, campus }) => ({ src, name: CAMPUSES.find((c) => c.id === campus)?.name }));
   return (
     <section className="sec sec--paper" id="avis">
       <div className="wrap">
         <div className={styles.grid}>
           <figure className={styles.tree} data-reveal>
-            <Image src={INSTAGRAM.treeWall} alt={t.treeAlt} placeholder="blur" sizes="(max-width: 860px) 90vw, 40vw" />
+            <Image src={PHOTOS.algerWindows} alt={t.treeAlt} placeholder="blur" sizes="(max-width: 860px) 90vw, 40vw" />
             <figcaption lang="de">{t.caption}</figcaption>
           </figure>
           <div>
@@ -37,10 +37,11 @@ export default function Community({ t }: { t: Dictionary['community'] }) {
       </div>
       <div className={styles.strip} aria-label={t.gallery} role="region">
         <div className={styles.track}>
-          {[...gallery, ...gallery].map((img, i) => (
-            <a key={i} href={SITE.social.instagram} target="_blank" rel="noreferrer" tabIndex={i >= gallery.length ? -1 : undefined} aria-hidden={i >= gallery.length || undefined}>
-              <Image src={img} alt="" sizes="240px" />
-            </a>
+          {[...gallery, ...gallery].map(({ src, name }, i) => (
+            <figure key={i} aria-hidden={i >= gallery.length || undefined}>
+              <Image src={src} alt="" sizes={src.width > src.height ? '640px' : '240px'} />
+              <figcaption><Icon.pin size={14} /> {name}</figcaption>
+            </figure>
           ))}
         </div>
       </div>

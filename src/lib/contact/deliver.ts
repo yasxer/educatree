@@ -2,6 +2,9 @@ import 'server-only';
 import fr from '@/i18n/dictionaries/fr';
 import type { SignupRequest } from './schema';
 
+/** Inbox that receives the sign-up requests (CONTACT_TO overrides it). */
+const DEFAULT_INBOX = 'educa.tree@gmail.com';
+
 // the school reads requests in French, whatever the site language
 const label = (options: Record<string, string>, values: string[]) => values.map((v) => options[v] ?? v).join(', ');
 
@@ -21,13 +24,14 @@ export async function deliverSignup(req: SignupRequest): Promise<boolean> {
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         from: CONTACT_FROM || 'EducaTree <onboarding@resend.dev>',
-        to: [CONTACT_TO || 'educa.tree@gmail.com'],
+        to: [CONTACT_TO || DEFAULT_INBOX],
         reply_to: req.email || undefined,
-        subject: `Nouvelle inscription : ${req.firstName} ${req.lastName} (${req.campus || 'campus ?'})`,
+        subject: formatSubject(req),
         text: formatEmail(req),
       }),
       signal: AbortSignal.timeout(10_000),
     });
+    if (!res.ok) console.error(`[contact] Resend refused the email (${res.status}):`, await res.text());
     return res.ok;
   }
 
@@ -35,10 +39,20 @@ export async function deliverSignup(req: SignupRequest): Promise<boolean> {
     const res = await fetch(CONTACT_WEBHOOK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...req, receivedAt: new Date().toISOString() }),
-      signal: AbortSignal.timeout(10_000),
+      body: JSON.stringify({
+        ...req,
+        receivedAt: new Date().toISOString(),
+        subject: formatSubject(req),
+        text: formatEmail(req),
+        rows: formatRows(req),
+      }),
+      signal: AbortSignal.timeout(20_000),
     });
-    return res.ok;
+    // Apps Script answers 200 even when it fails: { ok: false }, or an HTML error / login page
+    const body = await res.text();
+    const ok = res.ok && !/^\s*<|"ok"\s*:\s*false/i.test(body);
+    if (!ok) console.error(`[contact] webhook failed (${res.status}):`, body.slice(0, 300));
+    return ok;
   }
 
   if (process.env.NODE_ENV !== 'production') {
@@ -49,8 +63,15 @@ export async function deliverSignup(req: SignupRequest): Promise<boolean> {
   return false;
 }
 
-function formatEmail(r: SignupRequest) {
-  const rows: [string, string][] = [
+const formatSubject = (r: SignupRequest) =>
+  `Nouvelle inscription : ${r.firstName} ${r.lastName} (${r.campus || 'campus ?'})`;
+
+const formatEmail = (r: SignupRequest) =>
+  formatRows(r).filter(([, v]) => v).map(([k, v]) => `${k} : ${v}`).join('\n');
+
+/** Every answer with its French label, always in the same order (empty ones included). */
+function formatRows(r: SignupRequest): [string, string][] {
+  return [
     ['Prénom', r.firstName],
     ['Nom', r.lastName],
     ['Téléphone', r.phone],
@@ -65,5 +86,4 @@ function formatEmail(r: SignupRequest) {
     ['Langue du site', r.locale],
     ['Message', r.message],
   ];
-  return rows.filter(([, v]) => v).map(([k, v]) => `${k} : ${v}`).join('\n');
 }

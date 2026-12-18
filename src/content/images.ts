@@ -1,7 +1,7 @@
 /**
  * Every image of the site, imported statically so Next.js knows its size,
  * builds a blur placeholder and serves AVIF/WebP at the right width.
- * Photos come from the school's website (educatree.net) and Instagram.
+ * Photos come from the school's website (educatree.net) and its Google Maps pages.
  */
 
 // photos of the campuses (educatree.net)
@@ -18,6 +18,14 @@ import loungePortrait from '@/assets/photos/lounge-portrait.jpg';
 import studentsHallway from '@/assets/photos/students-hallway.jpg';
 import memories from '@/assets/photos/memories.jpg';
 
+// photos the school published on its Google Maps pages
+import algerSalon from '@/assets/photos/alger-salon.jpg';
+import algerClassroom from '@/assets/photos/alger-classroom.jpg';
+import algerWindows from '@/assets/photos/alger-windows.jpg';
+import babEzzouarHall from '@/assets/photos/babezzouar-hall.jpg';
+import babEzzouarReception from '@/assets/photos/babezzouar-reception.jpg';
+import babEzzouarTerrace from '@/assets/photos/babezzouar-terrace.jpg';
+
 // brand
 import logoHorizontal from '@/assets/brand/logo-horizontal.png';
 import logoStacked from '@/assets/brand/logo-stacked.png';
@@ -30,32 +38,25 @@ import iconStar from '@/assets/icons/star.png';
 import iconHeart from '@/assets/icons/heart.png';
 import iconChat from '@/assets/icons/chat.png';
 
-// Instagram posts (@educatreedz)
-import ig01 from '@/assets/instagram/p01.jpg';
-import ig02 from '@/assets/instagram/p02.jpg';
-import ig03 from '@/assets/instagram/p03.jpg';
-import ig04 from '@/assets/instagram/p04.jpg';
-import ig05 from '@/assets/instagram/p05.jpg';
-import ig06 from '@/assets/instagram/p06.jpg';
-import ig07 from '@/assets/instagram/p07.jpg';
-import ig08 from '@/assets/instagram/p08.jpg';
-import ig09 from '@/assets/instagram/p09.jpg';
-import ig10 from '@/assets/instagram/p10.jpg';
-
 export const PHOTOS = {
   hallway, reception, classroom1, classroom2, classroom3, classInSession,
   terrace, lounge, lounge2, loungePortrait, studentsHallway, memories,
+  algerSalon, algerClassroom, algerWindows, babEzzouarHall, babEzzouarReception, babEzzouarTerrace,
 };
 
 export const BRAND = { logoHorizontal, logoStacked, logoRound };
 
 export const ICONS3D = { target: iconTarget, globe: iconGlobe, star: iconStar, heart: iconHeart, chat: iconChat };
 
-export const INSTAGRAM = {
-  sprachcafe: ig05,
-  infoDay: ig01,
-  visaWorkshop: ig08,
-  treeWall: ig02,
-  berlinPoster: ig06,
-  gallery: [ig02, ig05, ig06, ig04, ig08, ig03, ig01, ig07, ig09, ig10],
-};
+/** Scrolling strip of the home page: each photo with the campus it shows. */
+export const CAMPUS_GALLERY = [
+  { src: algerSalon, campus: 'alger-centre' },
+  { src: reception, campus: 'ben-aknoun' },
+  { src: babEzzouarReception, campus: 'bab-ezzouar' },
+  { src: algerClassroom, campus: 'alger-centre' },
+  { src: studentsHallway, campus: 'ben-aknoun' },
+  { src: babEzzouarTerrace, campus: 'bab-ezzouar' },
+  { src: classInSession, campus: 'ben-aknoun' },
+  { src: loungePortrait, campus: 'bab-ezzouar' },
+  { src: hallway, campus: 'ben-aknoun' },
+] as const;

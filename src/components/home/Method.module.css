@@ -33,7 +33,8 @@
   background: radial-gradient(circle, rgba(233, 162, 59, 0.28), rgba(233, 162, 59, 0) 70%);
   transition: transform 0.8s var(--ease);
 }
-.art { position: absolute; inset: 0; scale: var(--zoom, 1); }
+/* .stage .art: must win over LottieArt's own .art whatever the CSS order */
+.stage .art { position: absolute; inset: 0; scale: var(--zoom, 1); }
 .num { display: block; font-family: var(--serif); font-style: italic; color: var(--amber); font-size: 17px; margin-bottom: 4px; }
 .pillar h3 {
   font-size: clamp(26px, 2.6vw, 34px); color: var(--wine-deep); margin-bottom: 10px;

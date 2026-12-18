@@ -121,7 +121,7 @@ const fr = {
     eyebrow: 'Démarches Allemagne',
     title: 'Un accompagnement *gratuit*, de A à Z.',
     sub: "Apprendre la langue n'est que la première branche. Nos conseillers vous suivent jusqu'au départ : dossier, inscriptions, rendez-vous, préparation visa.",
-    imgAlt: "Affiche EducaTree : cours d'allemand, Porte de Brandebourg sous la neige",
+    imgAlt: 'Le hall du campus de Bab Ezzouar et sa fresque du Reichstag de Berlin',
     sticker: 'Berlin\nwartet!',
     items: [
       ['Études', 'Admission universitaire, Studienkolleg, préparation du dossier et du TestDaF.'],
@@ -160,13 +160,13 @@ const fr = {
   },
   community: {
     caption: 'Gemeinsam lernen · Gemeinsam wachsen',
-    treeAlt: 'Le mur-arbre EducaTree avec les photos des promotions',
+    treeAlt: "Le salon du campus d'Alger Centre, ses grandes fenêtres et son carrelage d'époque",
     eyebrow: 'Ce que disent nos étudiants',
     title: 'Ils ont fait *pousser*\nleur projet ici.',
     google: 'Avis Google',
     motto: ['Notre devise', 'Gemeinsam lernen, gemeinsam wachsen. Apprendre ensemble, grandir ensemble.'],
     students: 'Étudiants EducaTree',
-    gallery: 'Publications Instagram',
+    gallery: 'Nos campus en photos',
     follow: 'Suivre @educatreedz',
   },
   cta: {

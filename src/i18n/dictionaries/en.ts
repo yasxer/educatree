@@ -117,7 +117,7 @@ const en: Dictionary = {
     eyebrow: 'Moving to Germany',
     title: '*Free* guidance, from A to Z.',
     sub: 'Learning the language is only the first branch. Our advisers stay with you until departure: file, applications, appointments, visa preparation.',
-    imgAlt: 'EducaTree poster: German courses, the Brandenburg Gate in the snow',
+    imgAlt: 'The hall at the Bab Ezzouar campus with its mural of the Reichstag in Berlin',
     sticker: 'Berlin\nwartet!',
     items: [
       ['University', 'Admission, Studienkolleg, preparing your file and the TestDaF.'],
@@ -156,13 +156,13 @@ const en: Dictionary = {
   },
   community: {
     caption: 'Gemeinsam lernen · Gemeinsam wachsen',
-    treeAlt: 'The EducaTree tree wall with photos of every class',
+    treeAlt: 'The lounge at the Alger Centre campus, with its tall windows and period floor tiles',
     eyebrow: 'What our students say',
     title: 'They grew their\nplans *here*.',
     google: 'Google review (French)',
     motto: ['Our motto', 'Gemeinsam lernen, gemeinsam wachsen. Learn together, grow together.'],
     students: 'EducaTree students',
-    gallery: 'Instagram posts',
+    gallery: 'Our campuses in pictures',
     follow: 'Follow @educatreedz',
   },
   cta: {
