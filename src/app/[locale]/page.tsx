@@ -35,9 +35,9 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
       <Method t={t.method} />
       <Experience t={t.experience} />
       <Demarches t={t.demarches} />
-      <Beyond t={t.beyond} />
+      <Beyond t={t.beyond} cafeHref={`/${locale}/contact?sujet=sprachcafe#inscription`} />
       <Campuses t={t.campuses} ui={t.ui} />
-      <Community t={t.community} />
+      <Community t={t.community} locale={locale} />
       <CtaBand title={t.cta.title} text={t.cta.text} primary={t.cta.primary} href={signup} />
     </>
   );

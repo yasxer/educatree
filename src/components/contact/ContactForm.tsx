@@ -1,6 +1,6 @@
 'use client';
 
-import { startTransition, useActionState, useState, type FormEvent } from 'react';
+import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Icon } from '@/components/ui/Icons';
 import { CAMPUSES, LEVEL_CODES, SITE } from '@/content/site';
 import type { Locale } from '@/i18n/config';
@@ -26,6 +26,13 @@ export default function ContactForm({ t, locale }: Props) {
   const [state, formAction, pending] = useActionState(submitSignup, initial);
   const [clientErrors, setClientErrors] = useState<FieldError[] | null>(null);
   const [dismissed, setDismissed] = useState(false);
+
+  // coming from the Sprachcafé button: say so in the message, so the school knows
+  const message = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    const wanted = new URLSearchParams(location.search).get('sujet') === 'sprachcafe';
+    if (wanted && message.current && !message.current.value) message.current.value = t.messageCafe;
+  }, [t.messageCafe]);
 
   const errors = clientErrors ?? (state.status === 'invalid' ? state.errors : []);
   const has = (f: FieldError) => errors.includes(f);
@@ -178,7 +185,7 @@ export default function ContactForm({ t, locale }: Props) {
 
       <label className={styles.field}>
         <span>{t.message}</span>
-        <textarea name="message" rows={4} placeholder={t.messagePh} />
+        <textarea ref={message} name="message" rows={4} placeholder={t.messagePh} />
       </label>
 
       <button className="btn btn--gold btn--lg btn--block" type="submit" disabled={pending}>

@@ -3,11 +3,13 @@ import { Icon } from '@/components/ui/Icons';
 import SectionHead from '@/components/ui/SectionHead';
 import { CAMPUS_GALLERY, PHOTOS } from '@/content/images';
 import { CAMPUSES, REVIEWS, SITE } from '@/content/site';
+import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/dictionaries/fr';
 import styles from './Community.module.css';
 
-/** Google reviews, the motto, and a photo strip of the campuses. */
-export default function Community({ t }: { t: Dictionary['community'] }) {
+/** Google ratings and reviews, the motto, and a photo strip of the campuses. */
+export default function Community({ t, locale }: { t: Dictionary['community']; locale: Locale }) {
+  const rating = new Intl.NumberFormat(locale, { minimumFractionDigits: 1 });
   const gallery = CAMPUS_GALLERY.map(({ src, campus }) => ({ src, name: CAMPUSES.find((c) => c.id === campus)?.name }));
   return (
     <section className="sec sec--paper" id="avis">
@@ -19,6 +21,17 @@ export default function Community({ t }: { t: Dictionary['community'] }) {
           </figure>
           <div>
             <SectionHead eyebrow={t.eyebrow} title={t.title} />
+            <ul className={styles.ratings} aria-label={t.ratings} data-reveal>
+              {CAMPUSES.map((c) => c.google && (
+                <li key={c.id}>
+                  <a href={c.google.url} target="_blank" rel="noreferrer">
+                    <b>{rating.format(c.google.rating)} <Icon.star size={18} /></b>
+                    <span>{c.name}</span>
+                    <small>{t.reviewCount.replace('{n}', String(c.google.reviews))}</small>
+                  </a>
+                </li>
+              ))}
+            </ul>
             <div className={styles.reviews}>
               {REVIEWS.map((r, i) => (
                 <blockquote className={styles.review} key={r.name} data-reveal style={{ transitionDelay: `${i * 0.08}s` }} lang="fr">

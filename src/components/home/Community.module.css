@@ -3,6 +3,13 @@
 .tree { margin: 0; position: relative; border-radius: 200px 200px 28px 28px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(63, 11, 20, 0.55); aspect-ratio: 3 / 4; }
 .tree img { width: 100%; height: 100%; object-fit: cover; }
 .tree figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 50px 20px 20px; text-align: center; color: var(--paper); font-family: var(--serif); font-style: italic; font-size: 19px; background: linear-gradient(transparent, rgba(42, 11, 16, 0.85)); }
+.ratings { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ratings a { display: flex; flex-direction: column; height: 100%; padding: 16px 18px; border-radius: 18px; color: var(--wine-deep); box-shadow: inset 0 0 0 1px var(--line); transition: background 0.3s; }
+.ratings b { display: flex; align-items: center; gap: 6px; font-family: var(--serif); font-size: clamp(26px, 2.6vw, 34px); font-weight: 650; line-height: 1.1; color: var(--wine); }
+.ratings b svg { color: var(--gold); }
+.ratings span { margin-top: 6px; font-weight: 700; font-size: 14.5px; }
+.ratings small { font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) { .ratings a:hover { background: var(--cream); } }
 .reviews { display: grid; gap: 16px; }
 .review { margin: 0; padding: 24px 26px; border-radius: var(--r); background: var(--cream); box-shadow: inset 0 0 0 1px var(--line); }
 .motto { background: var(--wine); color: var(--paper); }
@@ -33,4 +40,9 @@
 @media (max-width: 860px) {
   .grid { grid-template-columns: 1fr; }
   .tree { max-width: 420px; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 600px) {
+  .ratings { gap: 8px; }
+  .ratings a { padding: 14px 12px; border-radius: 16px; }
+  .ratings span { font-size: 13.5px; }
 }

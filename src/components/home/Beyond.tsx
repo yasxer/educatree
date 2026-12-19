@@ -1,8 +1,8 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import SectionHead from '@/components/ui/SectionHead';
 import { Icon } from '@/components/ui/Icons';
 import { PHOTOS } from '@/content/images';
-import { SITE } from '@/content/site';
 import type { Dictionary } from '@/i18n/dictionaries/fr';
 import styles from './Beyond.module.css';
 
@@ -10,7 +10,7 @@ import styles from './Beyond.module.css';
 const IMAGES = [PHOTOS.algerSalon, PHOTOS.algerClassroom, PHOTOS.studentsHallway, PHOTOS.babEzzouarTerrace];
 
 /** The school's events: Sprachcafé, info days, workshops, outings. */
-export default function Beyond({ t }: { t: Dictionary['beyond'] }) {
+export default function Beyond({ t, cafeHref }: { t: Dictionary['beyond']; cafeHref: string }) {
   return (
     <section className="sec sec--paper" id="evenements">
       <div className="wrap">
@@ -35,9 +35,9 @@ export default function Beyond({ t }: { t: Dictionary['beyond'] }) {
             <h3>{t.cafeTitle}</h3>
             <p>{t.cafeText}</p>
           </div>
-          <a className="btn btn--gold" href={SITE.sprachcafeForm} target="_blank" rel="noreferrer">
+          <Link className="btn btn--gold" href={cafeHref}>
             {t.cafeBtn} <Icon.arrow size={18} />
-          </a>
+          </Link>
         </div>
       </div>
     </section>
